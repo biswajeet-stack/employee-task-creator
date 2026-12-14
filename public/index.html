@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Task Creator &amp; Progress Tracker</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>Employee Task Creator &amp; Progress Tracker</h1>
+        <p class="subtitle">Turn employee work statements into tracked to-do lists with helpful task resources</p>
+      </div>
+      <div class="kpi-row" id="global-kpis">
+        <div class="kpi-pill">
+          <span class="kpi-label">Plans</span>
+          <strong id="kpi-plans">0</strong>
+        </div>
+        <div class="kpi-pill">
+          <span class="kpi-label">Tasks Done</span>
+          <strong id="kpi-done">0 / 0</strong>
+        </div>
+        <div class="kpi-pill">
+          <span class="kpi-label">Overall Progress</span>
+          <strong id="kpi-percent">0%</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="main-col">
+      <section class="card composer-card">
+        <h2>1. State What You Will Do</h2>
+        <form id="plan-form">
+          <div class="form-row">
+            <label>
+              <span>Employee Name</span>
+              <input type="text" id="employee-name" placeholder="e.g. Aarav Sharma" required />
+            </label>
+            <label>
+              <span>Department / Team</span>
+              <input type="text" id="department" placeholder="e.g. Operations" />
+            </label>
+          </div>
+
+          <label class="full-width">
+            <span>Work Statement (write rough notes — AI will polish sentences, categorize, and format your message)</span>
+            <textarea
+              id="statement-input"
+              rows="3"
+              placeholder="e.g. check phantombuster for connections and accepted requests and update contact data, share content pillars for rovicare eod, ideate 3 to 4 campaign options for interbiz and talk to manasi, work on zoho campaign year end newsletters in pj sir account"
+              required
+            ></textarea>
+          </label>
+
+          <div class="composer-actions">
+            <div class="example-chips">
+              <span class="chip-label">Try example:</span>
+              <button type="button" class="chip-btn" data-example="check phantombuster for connections and accepted requests and update contact data, share content pillars for rovicare by eod, ideate 3 to 4 campaign options for interbiz and connect with manasi, review and work on zoho campaign for year end newsletters in pj sir account">
+                Marketing &amp; Outbound
+              </button>
+              <button type="button" class="chip-btn" data-example="audit the api integration, fix timeout handling, and present the deployment plan to the team">
+                Engineering Sprint
+              </button>
+            </div>
+            <button type="submit" id="generate-btn" class="btn-primary">Generate To-Do &amp; Message</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="plans-section">
+        <div class="section-header">
+          <h2>2. Active Employee To-Do Lists</h2>
+          <select id="status-filter" aria-label="Filter tasks by status">
+            <option value="all">Show All Tasks</option>
+            <option value="pending">Pending Only</option>
+            <option value="in_progress">In Progress Only</option>
+            <option value="completed">Completed Only</option>
+          </select>
+        </div>
+        <div id="plans-container" class="plans-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

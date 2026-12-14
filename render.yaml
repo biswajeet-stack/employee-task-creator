@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: employee-task-creator
+    runtime: python
+    buildCommand: ""
+    startCommand: "python server.py"
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
